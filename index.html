@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أميرتي أم سهوم ❣️</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --card: #121218;
+      --pink: #ff4fa3;
+      --pink-soft: #ff9ecb;
+      --text: #f7f4f8;
+      --muted: #a99eb0;
+      --border: rgba(255, 79, 163, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1d0916 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px 60px;
+      gap: 18px;
+    }
+    .hidden { display: none !important; }
+    .glow-title {
+      font-size: clamp(2rem, 7vw, 3.1rem);
+      text-align: center;
+      text-shadow: 0 0 24px rgba(255, 79, 163, 0.65);
+    }
+    .btn {
+      background: linear-gradient(135deg, #ff2e93, #ff7ab8);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(255, 79, 163, 0.35);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .box h2 { font-size: 1.1rem; color: var(--pink-soft); margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .deck-card {
+      background: linear-gradient(160deg, #1b0d17, #111116);
+      border: 1px solid var(--pink);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    canvas.scratch {
+      width: 100%;
+      height: 120px;
+      border-radius: 14px;
+      background: #1d151c;
+      touch-action: none;
+      display: block;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .cd-cell {
+      background: #0c0c10;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+    .cd-num { font-size: 1.5rem; font-weight: 800; color: var(--pink-soft); }
+    .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gift {
+      background: #1a1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .meter-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #1f1a22;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff3d9a, #ffc2df);
+      transition: width 0.5s ease;
+    }
+    .envelope-wrap {
+      perspective: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: linear-gradient(145deg, #ff3a96, #9b1758);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+      box-shadow: 0 16px 40px rgba(255, 58, 150, 0.45);
+    }
+    .envelope.open { transform: rotateX(180deg) scale(0.92); }
+    .final-letter {
+      background: #190b15;
+      border: 1px solid var(--pink);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      animation: popHeart 1.3s ease-out forwards;
+      z-index: 999;
+    }
+    @keyframes popHeart {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section id="entryScreen" class="screen">
+    <h1 class="glow-title">أميرتي أم سهوم ❣️</h1>
+    <p class="muted" style="text-align:center;max-width:340px;">هدية صغيرة معمولة لك بكل حب، اضغطي للدخول.</p>
+    <button class="btn" id="enterBtn">ادخلي إلى عالمك</button>
+  </section>
+
+  <main id="mainScreen" class="screen hidden">
+    <div class="container">
+      <div class="box" style="text-align:center;">
+        <h2>كل سنة حبك أظل — حسين غزال</h2>
+        <a class="btn btn-ghost" href="https://www.youtube.com/results?search_query=%D9%83%D9%84+%D8%B3%D9%86%D8%A9+%D8%AD%D8%A8%D9%83+%D8%A3%D8%B8%D9%84+%D8%AD%D8%B3%D9%8A%D9%86+%D8%BA%D8%B2%D8%A7%D9%84" target="_blank" rel="noopener">
+          تشغيل الأغنية على يوتيوب 🎧
+        </a>
+      </div>
+
+      <div class="box">
+        <h2>العد التنازلي للساعة 1:00</h2>
+        <div class="countdown">
+          <div class="cd-cell"><div class="cd-num" id="cdH">00</div><div class="muted">ساعة</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdM">00</div><div class="muted">دقيقة</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdS">00</div><div class="muted">ثانية</div></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>رزمة رسائل الحب</h2>
+        <div class="deck-card" id="deckCard">اضغطي لتقليب الرسالة الأولى 💌</div>
+      </div>
+
+      <div class="box">
+        <h2>بطاقة كشط</h2>
+        <canvas id="scratchCanvas" class="scratch" width="420" height="120"></canvas>
+        <p class="muted" id="scratchResult" style="margin-top:8px;text-align:center;">امسحي بإصبعك لكشف المفاجأة ✨</p>
+      </div>
+
+      <div class="box" style="text-align:center;">
+        <h2>عجلة الحب</h2>
+        <p class="muted" id="wheelResult" style="margin-bottom:10px;">جاهزة للدوران</p>
+        <button class="btn" id="wheelBtn">لفّي العجلة 🎡</button>
+      </div>
+
+      <div class="box">
+        <h2>مقياس الحب</h2>
+        <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted" id="meterText">0%</span>
+          <button class="btn btn-ghost" id="meterBtn">اقرأي النسبة 💗</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>صناديق مفاجآت مخفية</h2>
+        <div class="gifts">
+          <div class="gift" data-msg="ضحكتك تنور يومي كله ✨">صندوق 1 🎁</div>
+          <div class="gift" data-msg="وجودك أمان وراحة بال 🤍">صندوق 2 🎁</div>
+          <div class="gift" data-msg="أحبك أكثر من كل الكلام ❣️">صندوق 3 🎁</div>
+        </div>
+        <p class="muted" id="giftOut" style="margin-top:10px;text-align:center;"></p>
+      </div>
+
+      <div class="box envelope-wrap">
+        <h2>الرسالة الأخيرة</h2>
+        <div class="envelope" id="envelope">✉️</div>
+        <div class="final-letter hidden" id="finalLetter">
+          يا أم سهوم، مع تمام الساعة 1:00 أبدأ سنتي معك وأنا متأكد إنك أجمل ما صار لي ❣️
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const entryScreen = document.getElementById("entryScreen");
+    const mainScreen = document.getElementById("mainScreen");
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      entryScreen.classList.add("hidden");
+      mainScreen.classList.remove("hidden");
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 18);
+    });
+
+    const messages = [
+      "أنتِ أول دعاء وأجمل أمنية ❣️",
+      "كل تفصيل معك له طعم ثاني ✨",
+      "يبقى اسمك أحب الأسماء لقلبي 🤍"
+    ];
+    let msgIdx = 0;
+    const deckCard = document.getElementById("deckCard");
+    deckCard.addEventListener("click", () => {
+      deckCard.textContent = messages[msgIdx % messages.length];
+      msgIdx++;
+    });
+
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ff4fa3";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("اكشطي هنا ❣️", canvas.width / 2, canvas.height / 2 + 8);
+    let scratching = false;
+    function scratchAt(e) {
+      if (!scratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      const x = (pt.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (pt.clientY - rect.top) * (canvas.height / rect.height);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+      document.getElementById("scratchResult").textContent = "مفاجأتك: أنتِ أميرتي للأبد 👑❣️";
+    }
+    ["mousedown", "touchstart"].forEach(ev => canvas.addEventListener(ev, () => scratching = true));
+    ["mouseup", "touchend", "mouseleave"].forEach(ev => canvas.addEventListener(ev, () => scratching = false));
+    ["mousemove", "touchmove"].forEach(ev => canvas.addEventListener(ev, scratchAt));
+
+    const wheelOptions = ["عشاء فاخر لك 🕯️", "قهوة وروقان معك ☕", "حضن طويل ما ينتهي ❣️", "رحلة على ذوقك ✨"];
+    document.getElementById("wheelBtn").addEventListener("click", () => {
+      const pick = wheelOptions[Math.floor(Math.random() * wheelOptions.length)];
+      document.getElementById("wheelResult").textContent = "طلع لك: " + pick;
+    });
+
+    document.getElementById("meterBtn").addEventListener("click", () => {
+      document.getElementById("meterFill").style.width = "100%";
+      document.getElementById("meterText").textContent = "∞% فوق الحد";
+    });
+
+    document.querySelectorAll(".gift").forEach(el => {
+      el.addEventListener("click", () => {
+        document.getElementById("giftOut").textContent = el.dataset.msg;
+      });
+    });
+
+    const envelope = document.getElementById("envelope");
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("open");
+      document.getElementById("finalLetter").classList.remove("hidden");
+      const r = envelope.getBoundingClientRect();
+      burstHearts(r.left + r.width / 2, r.top + r.height / 2, 36);
+    });
+
+    function burstHearts(x, y, count) {
+      const icons = ["❣️", "💖", "💗", "✨"];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.className = "heart";
+        h.textContent = icons[i % icons.length];
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 70 + Math.random() * 110;
+        h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1350);
+      }
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(1, 0, 0, 0);
+      if (now >= target) target.setDate(target.getDate() + 1);
+      const diff = Math.max(0, target - now);
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("cdH").textContent = h;
+      document.getElementById("cdM").textContent = m;
+      document.getElementById("cdS").textContent = s;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
